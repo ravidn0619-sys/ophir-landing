@@ -16,8 +16,16 @@ a{color:#3A2E24}a:hover{color:#8A6A43}
 video{display:block}
 .hero{background:#C4A580 url(media/hero.jpg) 18% center / cover no-repeat}
 @media (max-width: 760px){.hero{background-position:22% center}}
+html{scroll-behavior:smooth}
+.hero{position:relative}.hero>*{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(239,228,213,0),#EFE4D5);pointer-events:none}
+.curve-bottom{border-radius:0 0 50% 50% / 0 0 72px 72px}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes reveal{from{opacity:0;transform:translateY(56px) scale(.98)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 5% cover 30%}}
+@media (prefers-reduced-motion: reduce){.rise,.reveal{animation:none}}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
 <div dir="rtl" style="background: #F8F3EC; color: #3A2E24; font-family: 'Heebo', system-ui, sans-serif; min-height: 100vh">
@@ -36,7 +44,7 @@ video{display:block}
 </header>
 
 <section style="flex: 1; width: 100%; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 24px 32px 96px; display: flex; align-items: center">
-<div style="flex: 0 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; text-shadow: 0 2px 28px rgba(70, 48, 26, 0.35)">
+<div class="rise" style="flex: 0 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; text-shadow: 0 2px 28px rgba(70, 48, 26, 0.35)">
 <span style="align-self: flex-start; font-size: 13px; letter-spacing: 0.2em; color: #FFF8EC; padding: 8px 16px; border: 1px solid rgba(255, 248, 236, 0.7); border-radius: 999px">UGC · צילום ועריכה · ניהול סושיאל</span>
 <h1 style="margin: 0; font-weight: 200; font-size: clamp(56px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.02em; color: #FFF8EC; font-weight: 300">היי,<br>אני אופיר</h1>
 <p style="margin: 0; font-size: 22px; font-weight: 400; line-height: 1.6; color: #FFF8EC; max-width: 480px">יוצרת תוכן עם ניסיון של משרד פרסום. מהרעיון, דרך יום הצילום ועד הסרטון הערוך, אני יוצרת למותגים ולעסקים תוכן שגורם לאנשים לעצור את הגלילה.</p>
@@ -48,10 +56,10 @@ video{display:block}
 </section>
 </div>
 
-<section id="about" style="background: #EFE4D5">
+<section id="about" class="curve-bottom" style="background: #EFE4D5; position: relative; z-index: 1">
 <div style="max-width: 1040px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
-<h2 style="flex: 1 1 240px; margin: 0; font-weight: 200; font-size: 64px; line-height: 1; color: #3A2E24">קצת<br>עליי</h2>
-<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 class="reveal" style="flex: 1 1 240px; margin: 0; font-weight: 200; font-size: 64px; line-height: 1; color: #3A2E24">קצת<br>עליי</h2>
+<div class="reveal" style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 20px; font-weight: 300; line-height: 1.8; color: #4A3B2E">בשנתיים האחרונות ניהלתי את הסושיאל של לקוחות בשני משרדי פרסום, מקצה לקצה. כתבתי קריאייטיב, בניתי ללקוחות גאנטים חודשיים, תיאמתי ימי צילום, עמדתי בקשר שוטף עם הלקוחות, הקפדתי שהעורכים יעמדו בלוחות הזמנים, העליתי את התוכן לרשתות ואף הקמתי קמפיינים במטא.</p>
 <p style="margin: 0; font-size: 20px; font-weight: 300; line-height: 1.8; color: #4A3B2E">בחודשים האחרונים אני פרילנסרית ויוצרת תוכן. אני חושבת כמו משרד פרסום ומרגישה כמו מי שעומדת בעצמה מול המצלמה. התוצאה היא תוכן שבנוי נכון ונראה אמיתי.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 12px">
@@ -65,14 +73,14 @@ video{display:block}
 </section>
 
 <section id="work" style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 48px; display: flex; flex-direction: column; gap: 96px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div class="reveal" style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
 <span style="font-size: 13px; letter-spacing: 0.24em; color: #6E5B47; direction: ltr">PORTFOLIO</span>
 <h2 style="margin: 0; font-weight: 200; font-size: 64px; line-height: 1.05">העבודות שלי</h2>
 <p style="margin: 0; font-size: 18px; font-weight: 300; color: #5A4838">לחצו על סרטון כדי לצפות עם קול</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end">
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end">
 <span style="font-size: 56px; font-weight: 200; color: #D6B98C; line-height: 1">01</span>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 36px; font-weight: 300; line-height: 1.2">UGC ליופי וטיפוח</h3>
@@ -80,7 +88,7 @@ video{display:block}
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center">
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/hair-unboxing.mp4" poster="media/hair-unboxing.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -88,7 +96,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/hair-pov.mp4" poster="media/hair-pov.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -96,7 +104,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/morning.mp4" poster="media/morning.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -104,7 +112,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/lips-unboxing.mp4" poster="media/lips-unboxing.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -112,7 +120,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/skincare.mp4" poster="media/skincare.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -125,7 +133,7 @@ video{display:block}
 
 <div style="display: flex; flex-direction: column-reverse; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center">
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/doula-1.mp4" poster="media/doula-1.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -133,7 +141,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/doula-2.mp4" poster="media/doula-2.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -141,7 +149,7 @@ video{display:block}
 </div>
 </div>
 </figure>
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div style="width: 216px; height: 446px; box-sizing: border-box; padding: 10px; border-radius: 52px; background: #DCCDB8; box-shadow: 0 0 0 1px #C9B699, 0 40px 80px -30px rgba(74, 52, 30, 0.45)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #1E1915">
 <video src="media/doula-3.mp4" poster="media/doula-3.jpg" autoplay muted loop playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover"></video>
@@ -150,7 +158,7 @@ video{display:block}
 </div>
 </figure>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end">
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end">
 <span style="font-size: 56px; font-weight: 200; color: #D6B98C; line-height: 1">02</span>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 36px; font-weight: 300; line-height: 1.2">יום צילום לדולה</h3>
@@ -161,17 +169,17 @@ video{display:block}
 </section>
 
 <section style="max-width: 1040px; margin: 0 auto; padding: 72px 32px 112px; text-align: center">
-<p style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.45; color: #3A2E24">״תוכן טוב לא צועק.<br>הוא פשוט גורם לך לעצור ולהקשיב.״</p>
+<p class="reveal" style="margin: 0; font-weight: 200; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.45; color: #3A2E24">״תוכן טוב לא צועק.<br>הוא פשוט גורם לך לעצור ולהקשיב.״</p>
 </section>
 
-<section id="contact" style="background: #3A2E24; color: #F8F3EC">
+<section id="contact" style="background: #3A2E24; color: #F8F3EC; border-radius: 56px 56px 0 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end; justify-content: space-between">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span style="font-size: 13px; letter-spacing: 0.24em; color: #D9C3A0; direction: ltr; text-align: right">LET'S WORK TOGETHER</span>
 <h2 style="margin: 0; font-weight: 200; font-size: clamp(52px, 6vw, 88px); line-height: 1; color: #F8F3EC">אז בואו<br>נעבוד יחד</h2>
 <p style="margin: 0; font-size: 19px; font-weight: 300; line-height: 1.7; color: #E6D9C6; max-width: 440px">צריכים סרטוני UGC, יום צילום שייתן לכם תוכן לחודשים, או מישהי שתיקח את הסושיאל? ספרו לי על העסק ונתחיל.</p>
 </div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="reveal" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <a href="https://wa.me/972504332955" target="_blank" rel="noopener" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-radius: 20px; background: #D6B98C; color: #2E241B; font-size: 18px; font-weight: 500"><span style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 40px; border-radius: 999px; background: #25D366; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"></path><path d="M9 8.5c0 3.5 2.6 6.4 6 6.6l1-1.4-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"></path></svg></span>וואטסאפ</span><span style="direction: ltr">050-433-2955</span></a>
 <a href="https://www.instagram.com/ophir_alkobi/" target="_blank" rel="noopener" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-radius: 20px; border: 1px solid #6E5B47; color: #F8F3EC; font-size: 18px"><span style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(45deg, #F9A743 0%, #E1306C 50%, #833AB4 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#FFFFFF"></circle></svg></span>אינסטגרם</span><span style="direction: ltr">@ophir_alkobi</span></a>
 <a href="mailto:ophirialkobi@gmail.com" style="text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-radius: 20px; border: 1px solid #6E5B47; color: #F8F3EC; font-size: 18px"><span style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M3 7v11h4V10l5 3.8L17 10v8h4V7l-2-1.5-7 5.3-7-5.3z" stroke="#EA4335"></path></svg></span>מייל</span><span style="direction: ltr">ophirialkobi@gmail.com</span></a>
