@@ -15,7 +15,7 @@ body{margin:0;background:#F8F3EC}
 a{color:#3A2E24}a:hover{color:#8A6A43}
 video{display:block}
 .hero{background:#C4A580 url(media/hero.jpg) 18% center / cover no-repeat}
-@media (max-width: 760px){.hero{background-position:22% center}.brand span,.navbar a:not(:last-child){text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}}
+@media (max-width: 760px){.hero{background-position:22% center}.brand span{text-shadow:.5px 0 #fff,-.5px 0 #fff,0 .5px #fff,0 -.5px #fff,.5px .5px #fff,-.5px -.5px #fff;text-align:center!important}.site-header{flex-direction:column;align-items:center!important;justify-content:center!important}.brand{align-items:center}.navbar{justify-content:center}}
 html{scroll-behavior:smooth}
 .hero{position:relative}.hero>*{position:relative;z-index:1}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(239,228,213,0),#EFE4D5);pointer-events:none}
@@ -32,14 +32,14 @@ html{scroll-behavior:smooth}
 <div dir="rtl" style="background: #F8F3EC; color: #3A2E24; font-family: 'Heebo', system-ui, sans-serif; min-height: 100vh">
 
 <div id="top" class="hero" style="min-height: clamp(640px, 92vh, 920px); display: flex; flex-direction: column">
-<header style="width: 100%; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<header class="site-header" style="width: 100%; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#top" class="brand" style="text-decoration: none; display: flex; flex-direction: column; line-height: 1.1">
 <span style="font-size: 26px; font-weight: 300; color: #3A2E24">אופיר אלקובי נחשון</span>
 <span style="font-size: 12px; letter-spacing: 0.28em; color: #6E5B47; text-transform: uppercase; direction: ltr; text-align: right">Content Creator</span>
 </a>
 <nav class="navbar" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<a href="#about" style="text-decoration: none; font-size: 15px; padding: 12px 16px">עליי</a>
-<a href="#work" style="text-decoration: none; font-size: 15px; padding: 12px 16px">העבודות שלי</a>
+<a href="#about" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px; background: #3A2E24; color: #F8F3EC">עליי</a>
+<a href="#work" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px; background: #3A2E24; color: #F8F3EC">העבודות שלי</a>
 <a href="#contact" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px; background: #3A2E24; color: #F8F3EC">בואו נדבר</a>
 </nav>
 </header>
